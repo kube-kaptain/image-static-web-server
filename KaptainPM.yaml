@@ -1,0 +1,23 @@
+apiVersion: kaptain.org/1.39
+kind: docker-build-retag
+
+spec:
+  global:
+    release:
+      versioning:
+        maxParts: '4'
+        strategy: file-pattern-match
+        patternType: custom
+        source:
+          subPath: kaptainpm/final
+          fileName: KaptainPM.yaml
+          pattern: '^[[:space:]]*sourceTag:[[:space:]]*[''"]?([0-9]+\.[0-9]+\.[0-9]+)[''"]?$'
+          prefixParts: '3'
+  main:
+    docker:
+      platform: linux/amd64,linux/arm64
+      retag:
+        sourceRegistry: ghcr.io
+        sourceNamespace: static-web-server
+        sourceImageName: static-web-server
+        sourceTag: '2.44.3'
